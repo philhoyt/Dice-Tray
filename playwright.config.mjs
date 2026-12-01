@@ -15,8 +15,8 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    // CRA exits instead of switching ports when PORT is taken and stdin is not a TTY.
-    command: `BROWSER=none PORT=${PORT} npm start`,
+    // --strictPort fails fast instead of drifting to another port when 4317 is taken.
+    command: `npx vite --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

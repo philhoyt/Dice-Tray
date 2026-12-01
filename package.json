@@ -8,12 +8,12 @@
     "matter-js": "^0.20.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-scripts": "5.0.1",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "add-domain": "echo \"dice-tray.com\" > build/CNAME",
     "lint": "eslint .",
     "format:check": "prettier --check .",
@@ -23,27 +23,8 @@
     "test:e2e": "playwright test",
     "lint:dup": "jscpd",
     "check": "npm run lint && npm run format:check && npm run lint:dup && npm run test",
-    "eject": "react-scripts eject",
     "predeploy": "npm run build",
     "deploy": "npm run add-domain && gh-pages -d build"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
