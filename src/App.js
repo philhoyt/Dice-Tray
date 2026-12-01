@@ -1,27 +1,21 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import DiceControls from './components/DiceControls';
 import DiceLoader from './components/DiceLoader';
 import DiceTray from './components/DiceTray';
 import Results from './components/Results';
 import RollHistory from './components/RollHistory';
 import BuyMeCoffee from './components/BuyMeCoffee';
+import { loadHistory } from './utils/history';
 import './App.css';
 
 const App = () => {
   const [dice, setDice] = useState([]);
   const [results, setResults] = useState([]);
   const [total, setTotal] = useState(0);
-  const [history, setHistory] = useState([]);
+  const [history, setHistory] = useState(loadHistory);
   const [modifier, setModifier] = useState(0);
   const [rollType, setRollType] = useState('normal');
   const [discardedRolls, setDiscardedRolls] = useState([]);
-
-  useEffect(() => {
-    const savedHistory = localStorage.getItem('rollHistory');
-    if (savedHistory) {
-      setHistory(JSON.parse(savedHistory));
-    }
-  }, []);
 
   const handleAddDie = (type) => {
     setDice([...dice, type]);
