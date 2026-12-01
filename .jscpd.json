@@ -1,0 +1,19 @@
+{
+  "pattern": "**/*.{js,jsx,mjs,cjs,ts,tsx,svelte,vue}",
+  "ignore": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/coverage/**",
+    "**/.claude/**",
+    "**/plans/**",
+    "**/*.test.*",
+    "**/*.spec.*",
+    "**/pb_migrations/**"
+  ],
+  "minLines": 10,
+  "minTokens": 70,
+  "threshold": 0,
+  "gitignore": true,
+  "reporters": ["console"]
+}

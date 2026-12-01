@@ -4,8 +4,6 @@
   "homepage": "https://dice-tray.com/",
   "private": false,
   "dependencies": {
-    "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
     "matter-js": "^0.20.0",
     "react": "^18.3.1",
@@ -16,8 +14,15 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-	"add-domain": "echo \"dice-tray.com\" > build/CNAME",
-    "test": "react-scripts test",
+    "add-domain": "echo \"dice-tray.com\" > build/CNAME",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "lint:dup": "jscpd",
+    "check": "npm run lint && npm run format:check && npm run lint:dup && npm run test",
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
     "deploy": "npm run add-domain && gh-pages -d build"
@@ -41,6 +46,25 @@
     ]
   },
   "devDependencies": {
-    "gh-pages": "^6.1.1"
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "gh-pages": "^6.1.1",
+    "globals": "^17.15.0",
+    "jscpd": "^5.4.3",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.1",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=26"
   }
 }

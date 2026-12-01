@@ -21,3 +21,11 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# tooling
+.env
+.env.*.local
+.claude/settings.local.json
+playwright-report/
+test-results/
+.claude/worktrees/

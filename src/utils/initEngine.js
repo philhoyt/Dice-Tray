@@ -5,6 +5,14 @@ let render;
 let runner;
 let initialized = false;
 
+// Static walls along each edge of a width x height tray.
+const createBorders = (width, height) => [
+  Matter.Bodies.rectangle(width / 2, 0, width, 50, { isStatic: true }), // Top border
+  Matter.Bodies.rectangle(width / 2, height, width, 50, { isStatic: true }), // Bottom border
+  Matter.Bodies.rectangle(0, height / 2, 50, height, { isStatic: true }), // Left border
+  Matter.Bodies.rectangle(width, height / 2, 50, height, { isStatic: true }), // Right border
+];
+
 const initEngine = () => {
   if (!initialized) {
     engine = Matter.Engine.create();
@@ -26,14 +34,7 @@ const initEngine = () => {
     });
 
     // Create ground and walls (borders)
-    const borders = [
-      Matter.Bodies.rectangle(width / 2, 0, width, 50, { isStatic: true }), // Top border
-      Matter.Bodies.rectangle(width / 2, height, width, 50, { isStatic: true }), // Bottom border
-      Matter.Bodies.rectangle(0, height / 2, 50, height, { isStatic: true }), // Left border
-      Matter.Bodies.rectangle(width, height / 2, 50, height, { isStatic: true }), // Right border
-    ];
-
-    Matter.World.add(engine.world, borders);
+    Matter.World.add(engine.world, createBorders(width, height));
 
     runner = Matter.Runner.create();
     Matter.Runner.run(runner, engine);
@@ -59,15 +60,8 @@ const handleResize = () => {
 
   Matter.Engine.update(engine);
 
-  const borders = [
-    Matter.Bodies.rectangle(width / 2, 0, width, 50, { isStatic: true }), // Top border
-    Matter.Bodies.rectangle(width / 2, height, width, 50, { isStatic: true }), // Bottom border
-    Matter.Bodies.rectangle(0, height / 2, 50, height, { isStatic: true }), // Left border
-    Matter.Bodies.rectangle(width, height / 2, 50, height, { isStatic: true }), // Right border
-  ];
-
   Matter.World.clear(engine.world, false);
-  Matter.World.add(engine.world, borders);
+  Matter.World.add(engine.world, createBorders(width, height));
 };
 
 const getEngine = () => engine;
