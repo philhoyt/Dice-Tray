@@ -3,15 +3,15 @@ import createDice from './createDice';
 import renderDice from './renderDice';
 
 const setupPhysicsEngine = async (dice = []) => {
-    initEngine();
+  initEngine();
 
-    // Create dice bodies
-    const diceBodies = await createDice(dice);
+  // Create dice bodies
+  const diceBodies = await createDice(dice);
 
-    // Render the dice results
-    renderDice(diceBodies);
+  // Render the dice results
+  renderDice(diceBodies);
 
-    return diceBodies;
+  return diceBodies;
 };
 
 export default setupPhysicsEngine;
